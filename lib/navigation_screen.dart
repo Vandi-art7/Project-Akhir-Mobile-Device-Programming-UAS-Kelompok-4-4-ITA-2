@@ -88,7 +88,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   void _updateStatus(int index, String newStatus, String? pathFoto) {
     setState(() {
       orders[index]['status'] = newStatus;
-      // Penting: pastikan key 'fotoBukti' tersimpan di Map order
       if (pathFoto != null) {
         orders[index]['fotoBukti'] = pathFoto;
       }

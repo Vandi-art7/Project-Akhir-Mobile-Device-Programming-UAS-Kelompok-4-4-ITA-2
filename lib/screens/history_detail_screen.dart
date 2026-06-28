@@ -32,7 +32,6 @@ class HistoryDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // Menampilkan Foto Bukti secara penuh
             if (order['fotoBukti'] != null &&
                 order['fotoBukti'].toString().isNotEmpty)
               Column(
@@ -43,12 +42,8 @@ class HistoryDetailScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   kIsWeb
-                      ? Image.network(
-                          order['fotoBukti'],
-                        ) // Jika di Web, pakai Network
-                      : Image.file(
-                          File(order['fotoBukti']),
-                        ), // Jika di HP, pakai File
+                      ? Image.network(order['fotoBukti'])
+                      : Image.file(File(order['fotoBukti'])),
                 ],
               )
             else

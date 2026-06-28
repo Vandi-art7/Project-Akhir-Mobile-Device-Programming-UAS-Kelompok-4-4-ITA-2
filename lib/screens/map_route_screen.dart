@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart'; // Import utama
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 
 class MapRouteScreen extends StatefulWidget {
@@ -13,7 +13,7 @@ class MapRouteScreen extends StatefulWidget {
 class _MapRouteScreenState extends State<MapRouteScreen> {
   late GoogleMapController mapController;
   LatLng? myLocation;
-  LatLng destinationLocation = LatLng(-8.1645, 113.2132); // Default
+  LatLng destinationLocation = LatLng(-8.1645, 113.2132);
   Set<Marker> markers = {};
   bool isLoading = true;
 
@@ -24,16 +24,13 @@ class _MapRouteScreenState extends State<MapRouteScreen> {
   }
 
   void _initCoordinates() async {
-    // Menyiapkan titik tujuan
     destinationLocation = LatLng(widget.order['lat'], widget.order['lng']);
 
-    // Ambil lokasi saat ini
     Position position = await Geolocator.getCurrentPosition();
 
     setState(() {
       myLocation = LatLng(position.latitude, position.longitude);
 
-      // Menambah marker
       markers.add(
         Marker(markerId: MarkerId('tujuan'), position: destinationLocation),
       );

@@ -24,17 +24,14 @@ class HomeScreen extends StatelessWidget {
   }) : super(key: key);
 
   void _bukaGoogleMapsPelanggan(double lat, double lng) async {
-    // FORMAT RESMI & UNIVERSAL: Dijamin langsung memicu Android membuka aplikasi Google Maps asli
     final Uri googleMapsUrl = Uri.parse(
       "https://www.google.com/maps/search/?api=1&query=$lat,$lng",
     );
 
     try {
-      // Mode externalApplication wajib digunakan agar keluar dari aplikasi kita dan pindah ke Google Maps
       if (await canLaunchUrl(googleMapsUrl)) {
         await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
       } else {
-        // Jika canLaunchUrl mengembalikan false (sering terjadi di Android modern), kita abaikan dan paksa tetap buka
         await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
@@ -121,7 +118,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10), // Spasi antar card
+            const SizedBox(height: 10),
 
             Card(
               color: isDeliveryStarted
@@ -132,8 +129,7 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment
-                          .spaceBetween, // PERBAIKAN: Dipastikan tertulis spaceBetween secara lengkap
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           isDeliveryStarted
@@ -252,7 +248,6 @@ class HomeScreen extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      // Perbaikan untuk file home_screen.dart
                       trailing:
                           (order['status'] == 'Selesai' ||
                               order['status'] == 'Gagal')
@@ -300,7 +295,6 @@ class HomeScreen extends StatelessWidget {
                             builder: (context) => DetailOrderScreen(
                               order: order,
                               isDeliveryStarted: isDeliveryStarted,
-                              // Pastikan parameter di sini menerima pathFoto
                               onComplete: (pathFoto) =>
                                   _showActionDialog(context, index, pathFoto),
                             ),

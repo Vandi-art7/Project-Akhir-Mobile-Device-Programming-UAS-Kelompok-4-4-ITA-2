@@ -33,14 +33,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.orange, // Menggunakan warna oranye
+        backgroundColor: Colors.orange,
         elevation: 0,
       ),
       body: Column(
         children: [
-          // Bagian Atas: Detail Informasi Profil dengan Tema Oranye
           Container(
-            color: Colors.orange, // Menggunakan warna oranye
+            color: Colors.orange,
             width: double.infinity,
             padding: const EdgeInsets.only(bottom: 40, top: 10),
             child: Column(
@@ -107,7 +106,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
 
-          // Bagian Bawah: Tombol Aksi Menu
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -122,7 +120,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: Colors.orange, // Text warna oranye
+                      foregroundColor: Colors.orange,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -165,7 +163,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: Colors.orange, // Text warna oranye
+                      foregroundColor: Colors.orange,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -184,9 +182,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const Spacer(),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors
-                          .orange
-                          .shade800, // Oranye gelap untuk tombol keluar
+                      backgroundColor: Colors.orange.shade800,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(

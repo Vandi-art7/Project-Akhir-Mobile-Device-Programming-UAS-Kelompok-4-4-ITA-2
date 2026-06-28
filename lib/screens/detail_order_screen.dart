@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:url_launcher/url_launcher.dart'; // Import ini sekarang akan normal (tidak merah)
+import 'package:url_launcher/url_launcher.dart';
 
 class DetailOrderScreen extends StatelessWidget {
   final Map<String, dynamic> order;
@@ -15,13 +15,10 @@ class DetailOrderScreen extends StatelessWidget {
   }) : super(key: key);
 
   void _hubungiWhatsAppPelangan(BuildContext context) async {
-    // Mengambil nomor telepon dari map order secara dinamis.
     String nomorPelanggan = order['telepon'] ?? "6281234567890";
 
-    // Bersihkan karakter selain angka
     nomorPelanggan = nomorPelanggan.replaceAll(RegExp(r'[^0-9]'), '');
 
-    // Normalisasi jika nomor diawali angka 0 menjadi 62
     if (nomorPelanggan.startsWith('0')) {
       nomorPelanggan = '62' + nomorPelanggan.substring(1);
     }
@@ -124,9 +121,7 @@ class DetailOrderScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
-                    onPressed: () => _hubungiWhatsAppPelangan(
-                      context,
-                    ), // Memanggil fungsi WA Pelanggan dengan benar
+                    onPressed: () => _hubungiWhatsAppPelangan(context),
                     icon: const Icon(Icons.chat),
                     label: const Text(
                       'HUBUNGI',
